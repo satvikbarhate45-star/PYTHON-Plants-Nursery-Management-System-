@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    h2 {
+        color: green;
+        text-align: center;
+        margin-bottom: 20px;
+        animation: fadeInUp 1s ease-in-out;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0,128,0,0.2);
+        animation: fadeInUp 1s ease-in-out;
+    }
+
+    th {
+        background: green;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: #e8f5e9;
+    }
+
+    img {
+        width: 60px;
+        height: 60px;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+
+    .stock-in {
+        color: green;
+        font-weight: bold;
+    }
+
+    .stock-out {
+        color: red;
+        font-weight: bold;
+    }
+
+    button {
+        padding: 5px 10px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        margin: 2px;
+    }
+
+    .view { background: blue; }
+    .edit { background: orange; }
+    .delete { background: red; }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<h2>🌿 All Plants</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Growth</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for p in plants %}
+    <tr>
+        <td>{{ p.plant_id }}</td>
+        <td>
+            <img src="{{ p.image.url }}" alt="plant">
+        </td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.plant_type }}</td>
+        <td>₹{{ p.price }}</td>
+        <td>{{ p.growth }}</td>
+        <td>{{ p.quantity }}</td>
+
+        <!-- 🌿 STOCK STATUS -->
+        <td>
+            {% if p.quantity > 0 %}
+                <span class="stock-in">In Stock</span>
+            {% else %}
+                <span class="stock-out">Out of Stock</span>
+            {% endif %}
+        </td>
+
+        <!-- 🌿 ACTION -->
+        <td>
+                        <!-- 👁️ VIEW -->
+            <a href="{% url 'view_plant' p.id %}">
+    <button style="background: blue;">View</button>
+</a>
+            <!-- ✏️ EDIT -->
+           <a href="{% url 'edit_plant' p.id %}">
+    <button class="edit">Edit</button>
+</a>
+
+           <a href="{% url 'delete_plant' p.id %}">
+    <button class="delete">Delete</button>
+</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

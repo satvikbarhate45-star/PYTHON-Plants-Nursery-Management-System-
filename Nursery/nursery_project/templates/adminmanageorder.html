@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4fff4;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 80px auto 50px auto;
+        padding: 20px;
+        animation: fadeInUp 1s ease-in-out;
+    }
+
+    h1 {
+        text-align: center;
+        color: green;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        box-shadow: 0 5px 20px rgba(0,128,0,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    th {
+        background: green;
+        color: white;
+        font-weight: bold;
+    }
+
+    td img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    .status-pending { color: orange; font-weight: bold; }
+    .status-delivered { color: green; font-weight: bold; }
+    .status-cancelled { color: red; font-weight: bold; }
+
+    button, .btn-link {
+        padding: 6px 12px;
+        margin: 2px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .btn-deliver { background: green; color: white; }
+    .btn-cancel { background: red; color: white; }
+    .btn-edit { background: orange; color: white; text-decoration: none; display: inline-block; text-align: center; }
+    .btn-delete { background: darkred; color: white; }
+
+    .btn-deliver:hover { background: darkgreen; transform: scale(1.05); }
+    .btn-cancel:hover { background: darkred; transform: scale(1.05); }
+    .btn-edit:hover { background: darkorange; transform: scale(1.05); }
+    .btn-delete:hover { background: #8B0000; transform: scale(1.05); }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 768px) {
+        td img { width: 60px; height: 60px; }
+        th, td { font-size: 12px; padding: 8px; }
+    }
+</style>
+
+<div class="container">
+    <h1>🌼 Manage Orders</h1>
+
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Contact</th>
+                <th>Plant</th>
+                <th>Image</th>
+                <th>Quantity</th>
+                <th>Delivery Date</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr class="status-{{ b.status }}">
+                <td>{{ forloop.counter }}</td>
+                <td>{{ b.user.first_name }} {{ b.user.last_name }}</td>
+                <td>{{ b.contact }}</td>
+                <td>{{ b.plant.name }}</td>
+                <td><img src="{{ b.plant.image.url }}" alt="{{ b.plant.name }}"></td>
+                <td>{{ b.quantity }}</td>
+                <td>{{ b.delivery_date|date:"D, d M Y" }}</td>
+                <td class="status-{{ b.status }}">{{ b.status|title }}</td>
+                <td>{{ b.pay_method|title }}</td>
+                <td>
+                    {% if b.status == "pending" %}
+                    
+                    {% endif %}
+                    <a href="{% url 'edit_booking' b.id %}" class="btn-edit">Edit</a>
+                    <form method="POST" action="{% url 'delete_booking' b.id %}" style="display:inline-block;">
+                        {% csrf_token %}
+                        <button class="btn-delete" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="text-align:center; font-size:16px; color:green;">No bookings available.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

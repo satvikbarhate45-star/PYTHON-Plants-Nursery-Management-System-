@@ -1,0 +1,272 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nursery Home</title>
+
+<style>
+
+/* 🌿 GLOBAL */
+body {
+    margin:0;
+    font-family: Arial;
+    background:#f4fff4;
+}
+
+/* 🌿 HEADER */
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:green;
+    color:white;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+}
+
+.logo img {
+    width:40px;
+    margin-right:10px;
+}
+
+.nav a {
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav a:hover {
+    color:#c8facc;
+}
+
+/* 🌿 HERO SLIDER */
+.slider {
+    width:100%;
+    height:400px;
+    overflow:hidden;
+}
+
+.slides {
+    display:flex;
+    width:400%;
+    animation:slide 16s infinite;
+}
+
+.slides img {
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+@keyframes slide {
+    0% {margin-left:0;}
+    25% {margin-left:-100%;}
+    50% {margin-left:-200%;}
+    75% {margin-left:-300%;}
+}
+
+/* 🌿 CARDS */
+.section {
+    padding:40px;
+    text-align:center;
+}
+
+.cards {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card {
+    width:220px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,128,0,0.2);
+    overflow:hidden;
+    transition:0.3s;
+    animation:fadeInUp 5s;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+}
+
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-bottom:4px solid green;
+}
+
+.card h3 {
+    color:green;
+    margin:10px 0;
+}
+
+.card p {
+    margin:5px;
+}
+
+.card button {
+    margin:10px;
+    padding:8px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* 🌿 BLOG */
+.blogs {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.blog {
+    width:250px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,128,0,0.2);
+    overflow:hidden;
+}
+
+.blog img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+.blog h4 {
+    padding:10px;
+    color:green;
+}
+
+/* 🌿 FOOTER */
+.footer {
+    background:green;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* 🌿 ANIMATION */
+@keyframes fadeInUp {
+    from {
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+<!-- 🌿 HERO SLIDER -->
+<div class="slider">
+    <div class="slides">
+        <img src="{% static 'happy.webp' %}">
+        <img src="{% static 'indoorPlant.webp' %}">
+        <img src="{% static 'style.webp' %}">
+        <img src="{% static 'forgot.webp' %}">
+    </div>
+</div>
+
+<!-- 🌿 PLANT CARDS -->
+<div class="section">
+    <h2>🌱 Featured Plants</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="{% static 'rose.webp' %}">
+            <h3>Rose Plant</h3>
+            <p>Quality: Fresh</p>
+            <p>Type: Flowering</p>
+           
+        </div>
+
+        <div class="card">
+            <img src="{% static 'vlo.jpg' %}">
+            <h3>Aloe Vera</h3>
+            <p>Quality: Organic</p>
+            <p>Type: Indoor</p>
+         
+        </div>
+
+        <div class="card">
+            <img src="{% static 'mangop.webp' %}">
+            <h3>Mango Plant</h3>
+            <p>Quality: Healthy</p>
+            <p>Type: Fruit</p>
+          
+        </div>
+
+        <div class="card">
+            <img src="{% static 'expolit.webp' %}">
+            <h3>Bonsai</h3>
+            <p>Quality: Premium</p>
+            <p>Type: Exotic</p>
+           
+        </div>
+
+    </div>
+</div>
+
+<!-- 🌿 BLOG SECTION -->
+<div class="section">
+    <h2>🌿 Nursery Blogs</h2>
+
+    <div class="blogs">
+
+        <div class="blog">
+            <img src="{% static 'fd.jpg' %}">
+            <h4>How to grow plants faster</h4>
+        </div>
+
+        <div class="blog">
+            <img src="{% static 'ind.jpg' %}">
+            <h4>Best indoor plants</h4>
+        </div>
+
+        <div class="blog">
+            <img src="{% static 'tips.png' %}">
+            <h4>Organic farming tips</h4>
+        </div>
+
+        <div class="blog">
+            <img src="{% static 'wat.jpg' %}">
+            <h4>Watering techniques</h4>
+        </div>
+
+        <div class="blog">
+            <img src="{% static 'cares.jpg' %}">
+            <h4>Plant care guide</h4>
+        </div>
+
+    </div>
+</div>
+
+<!-- 🌿 FOOTER -->
+<div class="footer">
+    <p>© 2026 Green Nursery | All Rights Reserved 🌱</p>
+</div>
+
+</body>
+</html>

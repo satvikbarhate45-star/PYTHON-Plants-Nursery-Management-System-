@@ -1,0 +1,241 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nursery Services</title>
+
+    <style>
+        /* 🌿 GLOBAL */
+        body {
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f4fff4;
+            overflow-x:hidden;
+        }
+
+        .logo {
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img {
+            width:40px;
+            margin-right:10px;
+        }
+
+        .nav a {
+            color:white;
+            margin:0 10px;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .nav a:hover {
+            color:#c8facc;
+        }
+
+        /* 🌿 HERO SECTION */
+        .hero {
+            width:100%;
+            height:600px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            position:relative;
+            background:linear-gradient(rgba(23,23,23,0.3), rgba(23,23,23,0.3)), url("{% static 'pjimage-67-1563270912-1635406683.jpg' %}") no-repeat center center;
+            background-size:cover;
+            color:white;
+            animation:fadeInDown 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size:48px;
+            margin-bottom:10px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size:20px;
+            margin-bottom:0;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 🌿 SERVICE CARDS */
+        .section {
+            padding:50px 20px;
+            text-align:center;
+        }
+
+        .section h2 {
+            color:green;
+            margin-bottom:40px;
+            font-size:36px;
+            animation:fadeInUp 1s ease forwards;
+        }
+
+        .cards {
+            display:flex;
+            gap:30px;
+            flex-wrap:wrap;
+            justify-content:center;
+        }
+
+        .card {
+            width:250px;
+            background:white;
+            border-radius:15px;
+            box-shadow:0 8px 25px rgba(0,128,0,0.15);
+            overflow:hidden;
+            transition:0.3s;
+            opacity:0;
+            transform: translateY(30px);
+            animation:cardFadeIn 1s ease forwards;
+        }
+
+        .card:hover {
+            transform:translateY(-10px) scale(1.02);
+            box-shadow:0 15px 35px rgba(0,128,0,0.25);
+        }
+
+        .card img {
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-bottom:4px solid green;
+        }
+
+        .card-content {
+            padding:20px;
+        }
+
+        .card-content h3 {
+            color:green;
+            margin-bottom:10px;
+            font-size:22px;
+        }
+
+        .card-content p {
+            font-size:16px;
+            color:#333;
+            line-height:1.5;
+            text-align:left;
+        }
+
+        /* 🌿 FOOTER */
+        .footer {
+            background:green;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:50px;
+        }
+
+        /* 🌿 ANIMATIONS */
+        @keyframes fadeInDown {
+            0% { opacity:0; transform: translateY(-50px); }
+            100% { opacity:1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity:0; transform: translateY(50px); }
+            100% { opacity:1; transform: translateY(0); }
+        }
+
+        @keyframes cardFadeIn {
+            0% { opacity:0; transform: translateY(30px);}
+            100% { opacity:1; transform: translateY(0);}
+        }
+
+        /* 🌿 RESPONSIVE */
+        @media (max-width:768px) {
+            .card { width:45%; }
+            .hero h1 { font-size:36px; }
+            .hero p { font-size:18px; }
+        }
+
+        @media (max-width:480px) {
+            .card { width:90%; }
+            .hero { height:300px; }
+            .hero h1 { font-size:28px; }
+            .hero p { font-size:16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <!-- 🌿 HERO SECTION -->
+    <div class="hero">
+        <div>
+            <h1>🌱 Our Services</h1>
+            <p>Providing premium plant care and nursery solutions</p>
+        </div>
+    </div>
+
+    <!-- 🌿 SERVICE CARDS -->
+    <div class="section">
+        <h2>🌿 What We Offer</h2>
+
+        <div class="cards">
+            {% comment %} Add staggered animation delay for each card {% endcomment %}
+            <div class="card" style="animation-delay:0.2s;">
+                <img src="{% static 'de.jpeg' %}" alt="Plant Delivery">
+                <div class="card-content">
+                    <h3>Plant Delivery</h3>
+                    <p>We deliver your plants safely to your doorstep with care and protective packaging, ensuring they arrive fresh and healthy.</p>
+                </div>
+            </div>
+
+            <div class="card" style="animation-delay:0.4s;">
+                <img src="{% static 'care.jpg' %}" alt="Plant Care">
+                <div class="card-content">
+                    <h3>Plant Care</h3>
+                    <p>Our experts provide guidance on watering, fertilization, and sunlight requirements to help your plants grow strong and vibrant.</p>
+                </div>
+            </div>
+
+            <div class="card" style="animation-delay:0.6s;">
+                <img src="{% static 'tools.jpg' %}" alt="Gardening Tools">
+                <div class="card-content">
+                    <h3>Gardening Tools</h3>
+                    <p>We supply high-quality gardening tools to make planting, pruning, and maintaining your garden easier and enjoyable.</p>
+                </div>
+            </div>
+
+            <div class="card" style="animation-delay:0.8s;">
+                <img src="{% static 'opp.webp' %}" alt="Consultation">
+                <div class="card-content">
+                    <h3>Consultation</h3>
+                    <p>Our team offers expert advice for both indoor and outdoor plants, helping you choose the best plants for your space and climate.</p>
+                </div>
+            </div>
+
+            <div class="card" style="animation-delay:1s;">
+                <img src="{% static 'landscape.webp' %}" alt="Landscaping">
+                <div class="card-content">
+                    <h3>Landscaping</h3>
+                    <p>We design and create beautiful gardens and green spaces that enhance your home or business environment.</p>
+                </div>
+            </div>
+
+            <div class="card" style="animation-delay:1.2s;">
+                <img src="{% static 'stock.jpeg' %}" alt="Workshops">
+                <div class="card-content">
+                    <h3>Workshops</h3>
+                    <p>Attend our interactive workshops to learn about gardening, plant care, and sustainable green practices from experts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌿 FOOTER -->
+    <div class="footer">
+        <p>© 2026 Green Nursery | All Rights Reserved 🌱</p>
+    </div>
+
+</body>
+</html>
